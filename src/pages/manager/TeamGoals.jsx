@@ -1,7 +1,7 @@
 // src/pages/manager/TeamGoals.jsx
 import { useState, useEffect } from 'react'
 import { useAuth } from '../../context/AuthContext'
-import { MOCK_USERS, MOCK_GOALS } from '../../lib/mockData'
+import { MOCK_USERS, MOCK_GOALS, MOCK_AUDIT } from '../../lib/mockData'
 
 const IS_MOCK = !import.meta.env.VITE_SUPABASE_URL || import.meta.env.VITE_SUPABASE_URL.includes('YOUR_PROJECT')
 
@@ -36,7 +36,19 @@ export default function TeamGoals() {
     if (total !== 100) { setMsg('error:Total weightage is ' + total + '%. Must be 100% to approve.'); return }
     if (IS_MOCK) {
       setGoals(prev => prev.map(g => g.status === 'pending' ? { ...g, status: 'approved' } : g))
-      setMsg('success:Goals approved! They are now locked.'); return
+      setMsg('success:Goals approved! They are now locked.')
+      pending.forEach(g => MOCK_AUDIT.unshift({
+    id: 'au-'+Date.now()+g.id,
+    goal_id: g.id,
+    changed_by: profile.id,
+    action: 'Goal Approved',
+    old_value: 'pending',
+    new_value: 'approved',
+    changed_at: new Date().toISOString(),
+    profiles: { name: profile.name },
+    goals: { title: g.title }
+  }))
+      return
     }
     const { supabase } = await import('../../lib/supabase')
     await supabase.from('goals').update({ status: 'approved', updated_at: new Date().toISOString() }).eq('employee_id', empId).eq('status', 'pending')
@@ -139,9 +151,9 @@ export default function TeamGoals() {
                   {g.status === 'pending' && (
                     <div style={{marginTop:10}}>
                       <label className="form-label">Adjust Weightage (inline edit)</label>
-                      <input className="form-input" type="number" min="10" max="100" defaultValue={g.weightage}
+                      <input className="form-input" type="number" min="10" max="100" value={g.weightage}
                         style={{maxWidth:120}}
-                        onBlur={e => { if (Number(e.target.value) !== g.weightage) handleWeightEdit(g.id, e.target.value) }} />
+                        onChange={e => handleWeightEdit(g.id, e.target.value)} />
                     </div>
                   )}
                 </div>

@@ -25,7 +25,7 @@ export const MOCK_CHECKINS = [
   { id: 'c1', manager_id: 'mgr-001', employee_id: 'emp-001', quarter: 'Q1', comment: 'Good progress on sales. Keep pushing — Q2 target is slightly higher. Response time improvement is excellent.', created_at: '2025-04-15T10:30:00Z' },
 ]
 
-export const MOCK_AUDIT = [
+export let MOCK_AUDIT = [
   { id: 'au1', goal_id: 'g1', changed_by: 'mgr-001', action: 'Goal Approved', old_value: 'pending', new_value: 'approved', changed_at: '2025-04-01T09:00:00Z', profiles: { name: 'Priya Mehta' }, goals: { title: 'Increase Q3 Sales Revenue' } },
   { id: 'au2', goal_id: 'g2', changed_by: 'mgr-001', action: 'Goal Approved', old_value: 'pending', new_value: 'approved', changed_at: '2025-04-01T09:01:00Z', profiles: { name: 'Priya Mehta' }, goals: { title: 'Reduce Customer Response Time' } },
   { id: 'au3', goal_id: 'g1', changed_by: 'adm-001', action: 'Manager edited weightage', old_value: '25', new_value: '30', changed_at: '2025-04-01T08:55:00Z', profiles: { name: 'Admin User' }, goals: { title: 'Increase Q3 Sales Revenue' } },

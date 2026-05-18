@@ -11,7 +11,7 @@ function computeScore(goal, ach) {
   const { uom_type, target, target_date } = goal
   const actual = Number(ach.actual_value)
   if (uom_type === 'min' && target) return Math.min((actual / Number(target)) * 100, 150).toFixed(1)
-  if (uom_type === 'max' && target && actual) return Math.min((Number(target) / actual) * 100, 150).toFixed(1)
+  if (uom_type === 'max' && target && actual && actual >0) return Math.min((Number(target) / actual > 0) * 100, 150).toFixed(1)
   if (uom_type === 'zero') return actual === 0 ? 100 : 0
   if (uom_type === 'timeline') {
     if (!ach.actual_date || !target_date) return null
@@ -172,7 +172,8 @@ export default function Achievements() {
                         <div className="progress-fill" style={{width:`${Math.min(scoreNum,100)}%`,background:scoreColor}} />
                       </div>
                       <div style={{fontSize:11,color:'var(--text3)',marginTop:4}}>
-                        {scoreNum>=100?'🎉 Target achieved or exceeded!':scoreNum>=70?'📈 Good progress, keep going':' ⚠️ Below target — needs attention'}
+                        {scoreNum > 100 ? `🎉 Exceeded target! (capped at 150%)`
+  : scoreNum === 100 ? '🎉 Exactly on target!':scoreNum>=70?'📈 Good progress, keep going':' ⚠️ Below target — needs attention'}
                       </div>
                     </div>
                   )}
